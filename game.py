@@ -3,6 +3,8 @@ import time
 import tkinter as tk
 from random import choice, randint, shuffle
 from tkinter import messagebox
+import ttkbootstrap as ttk
+from ttkbootstrap.dialogs import Messagebox
 
 
 class ChessChallenge:
@@ -15,14 +17,33 @@ class ChessChallenge:
         self.size = size  # Tamanho do tabuleiro
         self.root = root
         self.root.title(ChessChallenge.title())
+
+        self.root.overrideredirect(True)  # Remove a title bar original
+
+        self.frame = tk.Frame(self.root, bg="#212529", bd=2, relief="flat")
+        self.frame.pack(fill="both", expand=True)
+        
+        # Barra de título personalizada
+        self.titlebar = tk.Frame(self.frame, bg="#343a40", relief="raised", bd=0)
+        self.titlebar.pack(fill="x")
+
+        # Título da janela
+        self.title_label = tk.Label(self.titlebar, text="N-Queens Challenge", bg="#343a40", fg="white")
+        self.title_label.pack(side="left", padx=10)
+
+        # Botão de fechar
+        self.close_button = tk.Button(self.titlebar, text="X", command=self.close_check_data, bg="#343a40", fg="white", bd=0)
+        self.close_button.pack(side="right")
+        self.titlebar.bind("<B1-Motion>", lambda event: self.root.geometry(f'+{event.x_root}+{event.y_root}'))
+       
         #FIXME put the window on center of screen
-        # screen_width = self.root.winfo_screenwidth()
-        # screen_height = self.root.winfo_screenheight()
+        screen_width = self.root.winfo_screenwidth()
+        screen_height = self.root.winfo_screenheight()
         window_width = 50 * size
         window_height = 50 * size
-        # pos_x = (screen_width // 2 - window_width) // 2
-        # pos_y = (screen_height - window_height) // 3
-        # self.root.geometry(f"{window_width}x{window_height}+{pos_x}+{pos_y}")
+        pos_x = (screen_width - window_width) // 2
+        pos_y = (screen_height - window_height) // 2
+        self.root.geometry(f"{window_width}x{window_height}+{pos_x}+{pos_y}")
         self.root.protocol("WM_DELETE_WINDOW", self.close_check_data)
         self.canvas = tk.Canvas(root, width=window_width, height=window_height)
         self.canvas.pack()
@@ -39,11 +60,14 @@ class ChessChallenge:
         self.update_timer()
 
     def close_check_data(self):
-        answer = messagebox.askyesno("Confirmação", "Você realmente deseja sair do jogo?")
-        if answer:
+        answer = Messagebox.yesno(
+            "Você realmente deseja sair do N-Queens?", 
+            title='Confirmação',
+            )
+        if (answer == "Yes"):   # No bootstrap tkinter o message box tem um retorno de String.
             self.root.destroy()
             sys.exit()
-
+        
     def init_board(self):
         self.queens.clear()
         self.solution = choice(self.solve_n_queens())
@@ -144,6 +168,7 @@ class ChessChallenge:
             self.remove_queen(row, col, color)
         elif self.is_safe(row, col, color):
             self.add_queen(row, col, color)
+            self.win_message()
         if len(self.queens) == self.size:
             self.win_message()
 
@@ -182,10 +207,9 @@ class ChessChallenge:
 
 def main():
     n = 6  # Tamanho inicial do tabuleiro
-    root = tk.Tk()
+    root = ttk.Window(themename='solar') #Possui vários temas disponíveis, link caso queira outro: https://ttkbootstrap.readthedocs.io/en/latest/themes/dark/
     _ = ChessChallenge(root, n)
     root.mainloop()
-
 
 if __name__ == "__main__":
     main()
