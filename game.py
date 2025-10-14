@@ -35,6 +35,7 @@ class ChessChallenge:
         
         self.root.geometry(f"{window_width}x{window_height}+{pos_x}+{pos_y}")
         self.root.protocol("WM_DELETE_WINDOW", self.close_check_data)
+        self.root.minsize(window_height, window_height)
         
         self.canvas = tk.Canvas(root, width=window_width, height=window_height)
         self.menu_frame = ttk.Frame(root) 
@@ -95,20 +96,30 @@ class ChessChallenge:
     def build_menu_widgets(self):
         """Constrói os widgets dentro do Frame do menu."""
         
+        self.menu_frame
+
+        self.menu_frame.grid_columnconfigure(0, weight=1)
+
+        self.menu_frame.grid_rowconfigure(0, weight=1) #Espaço vazio (margem)
+        self.menu_frame.grid_rowconfigure(1, weight=1) #Titulo
+        self.menu_frame.grid_rowconfigure(2, weight=1) #Botão Iniciar
+        self.menu_frame.grid_rowconfigure(3, weight=1) #Botão Sair
+        self.menu_frame.grid_rowconfigure(4, weight=2) #Espaço vazio (margem)
+
         # Label de título
         title_label = ttk.Label(self.menu_frame, text="N-Queens Challenge", 
                                 font=('Helvetica', 20, 'bold'), bootstyle="primary")
-        title_label.pack(pady=(30, 50))
+        title_label.grid(row=1, column=0, pady=10)
         
         # Botão para Iniciar o Jogo
         start_button = ttk.Button(self.menu_frame, text="Iniciar", 
                                   bootstyle="success", command=self.show_game)
-        start_button.pack(pady=10, ipadx=20, ipady=5)
+        start_button.grid(row=2, column=0, padx=50, pady=10, ipady=10, sticky="ew")
         
         # Botão de Sair
         exit_button = ttk.Button(self.menu_frame, text="Sair", 
                                  bootstyle="danger-outline", command=self.close_check_data)
-        exit_button.pack(pady=10, ipadx=20, ipady=5)
+        exit_button.grid(row=3, column=0, padx=50, pady=10, ipady=10, sticky="ew")
         
         
     def init_board(self):
