@@ -96,9 +96,12 @@ class ChessChallenge:
     def build_menu_widgets(self):
         """Constrói os widgets dentro do Frame do menu."""
         
-        self.menu_frame
 
-        self.menu_frame.grid_columnconfigure(0, weight=1)
+        #Grid é um gerenciador de layout que organiza os widgets em uma grade de linhas e colunas.
+        self.menu_frame.grid_columnconfigure(0, weight=5)
+        self.menu_frame.grid_columnconfigure(1, weight=1)
+        self.menu_frame.grid_columnconfigure(2, weight=5)
+
 
         self.menu_frame.grid_rowconfigure(0, weight=1) #Espaço vazio (margem)
         self.menu_frame.grid_rowconfigure(1, weight=1) #Titulo
@@ -108,18 +111,19 @@ class ChessChallenge:
 
         # Label de título
         title_label = ttk.Label(self.menu_frame, text="N-Queens Challenge", 
-                                font=('Helvetica', 20, 'bold'), bootstyle="primary")
-        title_label.grid(row=1, column=0, pady=10)
+                                font=('Helvetica', 22, 'bold'), bootstyle="primary")
+        title_label.grid(row=1, column=1, pady=10)
+    
         
         # Botão para Iniciar o Jogo
         start_button = ttk.Button(self.menu_frame, text="Iniciar", 
                                   bootstyle="success", command=self.show_game)
-        start_button.grid(row=2, column=0, padx=50, pady=10, ipady=10, sticky="ew")
+        start_button.grid(row=2, column=1, padx=50, pady=10, ipady=10, sticky="ew")
         
         # Botão de Sair
         exit_button = ttk.Button(self.menu_frame, text="Sair", 
                                  bootstyle="danger-outline", command=self.close_check_data)
-        exit_button.grid(row=3, column=0, padx=50, pady=10, ipady=10, sticky="ew")
+        exit_button.grid(row=3, column=1, padx=50, pady=10, ipady=10, sticky="ew")
         
         
     def init_board(self):
