@@ -38,17 +38,17 @@ class ChessChallenge:
         self.canvas = tk.Canvas(root, width=window_width, height=window_height)
         self.menu_frame = ttk.Frame(root) 
 
-        self.MUSIC_FILES = {
-            "menu": "music/BalatroMainTheme.mp3", 
-            "game": "music/BalatroBossTheme.mp3" 
-        }
-        self.current_music = None
+        # self.MUSIC_FILES = {
+        #     "menu": "music/BalatroMainTheme.mp3", 
+        #     "game": "music/BalatroBossTheme.mp3" 
+        # }
+        # self.current_music = None
 
-        try:
-            pygame.mixer.init()
-        except pygame.error as e:
-            print("Erro ao tocar a música: {e}. Música off")
-            self.MUSIC_FILES = {}
+        # try:
+        #     pygame.mixer.init()
+        # except pygame.error as e:
+        #     print("Erro ao tocar a música: {e}. Música off")
+        #     self.MUSIC_FILES = {}
 
         self.build_menu_widgets()
         self.show_menu()
@@ -72,23 +72,23 @@ class ChessChallenge:
             self.root.destroy()
             sys.exit()
         
-    def play_music(self, track_name):
-        """Tocador de música. -1 -> tocar em loop"""
-        if track_name not in self.MUSIC_FILES or not self.MUSIC_FILES:
-            return
+    # def play_music(self, track_name):
+    #     """Tocador de música. -1 -> tocar em loop"""
+    #     if track_name not in self.MUSIC_FILES or not self.MUSIC_FILES:
+    #         return
         
-        new_track = self.MUSIC_FILES[track_name]
+    #     new_track = self.MUSIC_FILES[track_name]
 
-        if self.current_music != new_track:
-            self.current_music = new_track
+    #     if self.current_music != new_track:
+    #         self.current_music = new_track
         
-            pygame.mixer.stop()
+    #         pygame.mixer.stop()
 
-            try:
-                pygame.mixer.music.load(new_track)
-                pygame.mixer.music.play(loops=-1) 
-            except Exception as e:
-                print(f"Não foi possível carregar ou tocar a música {new_track}: {e}")
+    #         try:
+    #             pygame.mixer.music.load(new_track)
+    #             pygame.mixer.music.play(loops=-1) 
+    #         except Exception as e:
+    #             print(f"Não foi possível carregar ou tocar a música {new_track}: {e}")
     
     def build_menu_widgets(self):
         """Constrói os widgets dentro do Frame do menu."""
@@ -139,7 +139,7 @@ class ChessChallenge:
         
     def show_menu(self):
         """Esconde o Canvas do jogo e mostra o Frame do menu."""
-        self.play_music("menu") 
+        # self.play_music("menu") 
 
         # Tenta remover o Canvas. O 'try-except' é útil caso ele ainda não tenha sido empacotado.
         try:
@@ -157,7 +157,7 @@ class ChessChallenge:
     def show_game(self):
         """Esconde o Frame do menu e mostra o Canvas do jogo."""
 
-        self.play_music("game")
+        # self.play_music("game")
         self.define_rule_message()
         self.menu_frame.pack_forget()
         
@@ -167,7 +167,6 @@ class ChessChallenge:
         # Se for a primeira vez, inicializa o tabuleiro, senão continua o jogo
         if not self.queens: # Se não houver rainhas, é um novo jogo
             self.init_board()
-    
     
     def init_board(self):
         """Prepara e desenha um novo tabuleiro para o desafio."""

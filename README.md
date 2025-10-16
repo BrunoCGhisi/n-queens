@@ -11,7 +11,6 @@ TODO
 # Improve Interface TODO AdjustOrder:
 
 ## Branch 1.1RefineMenu
-- menu_screen Small and Big mode
 - button spawn config_screen (it's a modal)
 
 
