@@ -1,16 +1,14 @@
-
 import sys
 import time
 import tkinter as tk
 import pygame 
 from random import choice, randint, shuffle
 from tkinter import messagebox
-
+from ttkbootstrap.style import Style 
 
 # Importações do ttkbootstrap
 import ttkbootstrap as ttk
 from ttkbootstrap.dialogs import Messagebox
-
 
 class ChessChallenge:
     
@@ -28,19 +26,17 @@ class ChessChallenge:
         # Configuração para centralizar a janela na tela
         screen_width = self.root.winfo_screenwidth()
         screen_height = self.root.winfo_screenheight()
-        window_width = 50 * size
-        window_height = 50 * size
+        window_width = 100 * size
+        window_height = 70 * size
         pos_x = (screen_width - window_width) // 2
         pos_y = (screen_height - window_height) // 2 
         
         self.root.geometry(f"{window_width}x{window_height}+{pos_x}+{pos_y}")
         self.root.protocol("WM_DELETE_WINDOW", self.close_check_data)
-        self.root.minsize(window_height, window_height)
+        self.root.minsize(window_width, window_height)
         
         self.canvas = tk.Canvas(root, width=window_width, height=window_height)
         self.menu_frame = ttk.Frame(root) 
-
-        self.build_menu_widgets()
 
         self.MUSIC_FILES = {
             "menu": "music/BalatroMainTheme.mp3", 
@@ -54,6 +50,7 @@ class ChessChallenge:
             print("Erro ao tocar a música: {e}. Música off")
             self.MUSIC_FILES = {}
 
+        self.build_menu_widgets()
         self.show_menu()
 
         self.solution = []  
@@ -95,37 +92,83 @@ class ChessChallenge:
     
     def build_menu_widgets(self):
         """Constrói os widgets dentro do Frame do menu."""
-        
+
+        style = Style()
+       
+        style.configure("TButton", font=('Helvetica', 10, 'bold'))
 
         #Grid é um gerenciador de layout que organiza os widgets em uma grade de linhas e colunas.
-        self.menu_frame.grid_columnconfigure(0, weight=5)
+        self.menu_frame.grid_columnconfigure(0, weight=1)
         self.menu_frame.grid_columnconfigure(1, weight=1)
-        self.menu_frame.grid_columnconfigure(2, weight=5)
-
+        self.menu_frame.grid_columnconfigure(2, weight=1)
 
         self.menu_frame.grid_rowconfigure(0, weight=1) #Espaço vazio (margem)
         self.menu_frame.grid_rowconfigure(1, weight=1) #Titulo
-        self.menu_frame.grid_rowconfigure(2, weight=1) #Botão Iniciar
-        self.menu_frame.grid_rowconfigure(3, weight=1) #Botão Sair
-        self.menu_frame.grid_rowconfigure(4, weight=2) #Espaço vazio (margem)
+        self.menu_frame.grid_rowconfigure(2, weight=4) #Espaço vazio (margem)
+        self.menu_frame.grid_rowconfigure(3, weight=0) #Container de botões
+        self.menu_frame.grid_rowconfigure(4, weight=1) #Espaço vazio (margem)
+
+        self.button_container = ttk.Frame(self.menu_frame, bootstyle="primary") #Container botões
+
+        self.button_container.grid(row=3, column=1, sticky="nsew", ipadx=30, pady=10)
+        self.button_container.grid_rowconfigure(0, weight=1)
+        self.button_container.grid_columnconfigure(0, weight=2)
+        self.button_container.grid_columnconfigure(1, weight=1)
+        self.button_container.grid_columnconfigure(2, weight=2)
 
         # Label de título
-        title_label = ttk.Label(self.menu_frame, text="N-Queens Challenge", 
-                                font=('Helvetica', 22, 'bold'), bootstyle="primary")
+        title_label = ttk.Label(self.menu_frame, text="N-QUEENS", 
+                                font=('Helvetica', 30, 'bold'), bootstyle="primary")
         title_label.grid(row=1, column=1, pady=10)
-    
-        
+
         # Botão para Iniciar o Jogo
-        start_button = ttk.Button(self.menu_frame, text="Iniciar", 
+        start_button = ttk.Button(self.button_container, text="INICIAR", 
                                   bootstyle="success", command=self.show_game)
-        start_button.grid(row=2, column=1, padx=50, pady=10, ipady=10, sticky="ew")
+        start_button.grid(row=0, column=0, ipadx=25, padx=10, pady=15, ipady=5, sticky="snew")
+
+        # Botão para Configuração
+        config_button = ttk.Button(self.button_container, text="CONFIGURAÇÃO", 
+                                  bootstyle="warning", command=self.show_config)
+        config_button.grid(row=0, column=1, ipadx=0, padx=0, pady=20, ipady=5, sticky="snew")
         
         # Botão de Sair
-        exit_button = ttk.Button(self.menu_frame, text="Sair", 
-                                 bootstyle="danger-outline", command=self.close_check_data)
-        exit_button.grid(row=3, column=1, padx=50, pady=10, ipady=10, sticky="ew")
+        exit_button = ttk.Button(self.button_container, text="SAIR", 
+                                 bootstyle="danger", command=self.close_check_data)
+        exit_button.grid(row=0, column=2, ipadx=35, padx=10, pady=15, ipady=5, sticky="snew")
+        #Deixei ipadx maior, pois o texto é menor do que o INICIAR
         
+    def show_menu(self):
+        """Esconde o Canvas do jogo e mostra o Frame do menu."""
+        self.play_music("menu") 
+
+        # Tenta remover o Canvas. O 'try-except' é útil caso ele ainda não tenha sido empacotado.
+        try:
+            self.canvas.pack_forget()
+        except:
+            pass # Ignora se o canvas ainda não estava visível
+            
+        # Empacota o Frame do menu para que ele preencha o espaço
+        self.menu_frame.pack(fill="both", expand=True)
+
+    def show_config(self):
+        """Mostra o Frame de configuração (a ser implementado)."""
+        messagebox.showinfo("Configuração", "Tela de configuração a ser implementada.")
+
+    def show_game(self):
+        """Esconde o Frame do menu e mostra o Canvas do jogo."""
+
+        self.play_music("game")
+        self.define_rule_message()
+        self.menu_frame.pack_forget()
         
+        # Mostra o Canvas do jogo
+        self.canvas.pack(fill="both", expand=True)
+
+        # Se for a primeira vez, inicializa o tabuleiro, senão continua o jogo
+        if not self.queens: # Se não houver rainhas, é um novo jogo
+            self.init_board()
+    
+    
     def init_board(self):
         """Prepara e desenha um novo tabuleiro para o desafio."""
         self.queens.clear()
@@ -315,34 +358,6 @@ class ChessChallenge:
         else:
             self.diagonal_rule = self.RULES.get("FULL_DIAGONAL")
 
-    def show_menu(self):
-        """Esconde o Canvas do jogo e mostra o Frame do menu."""
-        self.play_music("menu") 
-
-        # Tenta remover o Canvas. O 'try-except' é útil caso ele ainda não tenha sido empacotado.
-        try:
-            self.canvas.pack_forget()
-        except:
-            pass # Ignora se o canvas ainda não estava visível
-            
-        
-        # Empacota o Frame do menu para que ele preencha o espaço
-        self.menu_frame.pack(fill="both", expand=True)
-
-    def show_game(self):
-        """Esconde o Frame do menu e mostra o Canvas do jogo."""
-
-        self.play_music("game")
-        self.define_rule_message()
-        self.menu_frame.pack_forget()
-        
-        # Mostra o Canvas do jogo
-        self.canvas.pack(fill="both", expand=True)
-
-        # Se for a primeira vez, inicializa o tabuleiro, senão continua o jogo
-        if not self.queens: # Se não houver rainhas, é um novo jogo
-            self.init_board()
-
     def next_challenge(self):
         """Avança para o próximo nível (aumenta N) e reinicia o jogo."""
         self.size += 1
@@ -358,9 +373,9 @@ def main():
     """Função principal para iniciar a aplicação."""
     # N inicial do tabuleiro (por exemplo, 6x6)
     n = 6 
-    
-    # Cria a janela principal com o tema 'solar' do ttkbootstrap
-    root = ttk.Window(themename='solar') 
+
+    # Cria a janela principal com o tema 'vapor' do ttkbootstrap
+    root = ttk.Window(themename='vapor') 
     _ = ChessChallenge(root, n)
     root.mainloop()
 

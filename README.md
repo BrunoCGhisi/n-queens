@@ -10,7 +10,7 @@ TODO
 
 # Improve Interface TODO AdjustOrder:
 
-## Branch 1.1RefineMenu 
+## Branch 1.1RefineMenu
 - menu_screen Small and Big mode
 - button spawn config_screen (it's a modal)
 
@@ -18,7 +18,7 @@ TODO
 ## Branch 1.2-Refine-Interface-Details 
 - Switch the title bar icon 
 - Switch the button icon
-
+- Refresh screen size automaticaly when N++
 - Place/Remove queen sound
 
 
