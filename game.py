@@ -38,6 +38,8 @@ class ChessChallenge:
         self.canvas = tk.Canvas(root, width=window_width, height=window_height)
         self.menu_frame = ttk.Frame(root) 
 
+        self.root.iconbitmap("Assets/Images/queen-icon-ico.ico")
+       
         # self.MUSIC_FILES = {
         #     "menu": "music/BalatroMainTheme.mp3", 
         #     "game": "music/BalatroBossTheme.mp3" 
