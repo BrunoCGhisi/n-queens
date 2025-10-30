@@ -301,11 +301,12 @@ class ChessChallenge:
         color_index = self.board[row][col]
         
         queen_data = (row, col, color_index)
-
+        
         if queen_data in self.queens:
             self.remove_queen(row, col, color_index)
         elif self.is_safe(row, col, color_index):
             self.add_queen(row, col, color_index)
+            self.win_message()
             if len(self.queens) == self.size:
                 self.win_message()
 

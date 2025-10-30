@@ -17,8 +17,13 @@ TODO
 ## Branch 1.2-Refine-Interface-Details 
 - Switch the title bar icon 
 - Switch the button icon
-- Refresh screen size automaticaly when N++
-- Place/Remove queen sound
+- If has music file inserted in the game, will play the music of the player *@iskigow demand*
+- In game:
+    - Refresh screen size automaticaly when N++ 
+    - Increment in the interface the [numberPlaceQueens / numberTotalQueensToPlace]. For the UX
+    - When place a Queen in one color that already has a Queen, but is "placeble". Just switch the color acutual queen by the place that the player has inserted. For the UX.
+    - Place/Remove queen sound
+    - Centralize the board/canva
 
 
 ## Branch 1.3-Improve-Config-Screen 
